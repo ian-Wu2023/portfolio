@@ -184,6 +184,7 @@
           <button type="button" class="filter-btn" data-filter="r" aria-pressed="false">R</button>
           <button type="button" class="filter-btn" data-filter="javascript" aria-pressed="false">JavaScript</button>
           <button type="button" class="filter-btn" data-filter="java" aria-pressed="false">Java</button>
+          <button type="button" class="filter-btn" data-filter="go" aria-pressed="false">Go</button>
           <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">Data analysis</button>
         </div>
         <p id="filter-status" class="sr-only" aria-live="polite"></p>
@@ -274,6 +275,59 @@
             </ol>
             <p class="mt-4 text-xs text-gray-400">
               Source: <a class="underline hover:text-gray-200" href="https://github.com/owid/co2-data" target="_blank" rel="noopener noreferrer">Our World in Data CO₂ dataset</a>, as ranked by this project. Countries and territories only.
+            </p>
+          </figure>
+        </article>
+
+        <!-- Featured: taskqueue -->
+        <article class="card card-hover spotlight mt-8 grid gap-8 lg:grid-cols-5" data-tags="go" data-reveal>
+          <div class="lg:col-span-3">
+            <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-cyan-300">Featured project</p>
+            <h3 class="mb-4 text-2xl font-bold text-cyan-400">taskqueue: Distributed Job Queue</h3>
+            <p class="mb-4 text-gray-300">
+              A distributed task queue and job scheduler in Go, backed by Redis. Workers run jobs with at-least-once delivery, automatic retries, delayed scheduling and a dead-letter queue, and survive crashes without losing work.
+            </p>
+            <ul class="mb-5 list-disc space-y-1 pl-5 text-sm text-gray-300 marker:text-cyan-400">
+              <li>Every state change is one atomic Redis Lua script, so a crash can never strand a job</li>
+              <li>Leased delivery with heartbeats and lease tokens: a hung or killed worker's job is recovered, and a stale worker cannot overwrite the new owner's result</li>
+              <li>Exponential backoff with jitter, delayed jobs, per-job timeouts and graceful shutdown on SIGTERM</li>
+              <li>REST API, Go client and CLI for operators: queue stats, live workers, dead-letter inspection and retry</li>
+              <li>CI runs lint, race-detector tests against real Redis, a 10,000-job benchmark and a Docker quickstart check</li>
+            </ul>
+            <ul class="mb-5 flex flex-wrap gap-2" role="list" aria-label="Technologies">
+              <li class="chip bg-cyan-500/15 text-cyan-200 ring-cyan-400/30">Go</li>
+              <li class="chip bg-red-500/15 text-red-200 ring-red-400/30">Redis</li>
+              <li class="chip bg-indigo-500/15 text-indigo-200 ring-indigo-400/30">Lua</li>
+              <li class="chip bg-sky-500/15 text-sky-200 ring-sky-400/30">Docker</li>
+              <li class="chip bg-gray-500/15 text-gray-200 ring-gray-400/30">GitHub Actions</li>
+            </ul>
+            <div class="flex flex-wrap gap-3">
+              <a href="https://github.com/ian-Wu2023/taskqueue" target="_blank" rel="noopener noreferrer" class="btn-link">View code</a>
+              <a href="https://github.com/ian-Wu2023/taskqueue#design-decisions-and-trade-offs" target="_blank" rel="noopener noreferrer" class="btn-link">Design trade-offs</a>
+            </div>
+          </div>
+          <figure class="lg:col-span-2">
+            <figcaption class="mb-4 text-sm font-semibold text-gray-200">Benchmark: 10,000 jobs with injected failures</figcaption>
+            <dl class="grid grid-cols-2 gap-4">
+              <div class="rounded-lg border border-gray-700/60 p-4">
+                <dt class="text-xs text-gray-400">Peak throughput</dt>
+                <dd class="mt-1 text-2xl font-bold tabular-nums text-cyan-300">7,231<span class="ml-1 text-sm font-normal text-gray-400">jobs/s</span></dd>
+              </div>
+              <div class="rounded-lg border border-gray-700/60 p-4">
+                <dt class="text-xs text-gray-400">p95 latency at 2,000 jobs/s</dt>
+                <dd class="mt-1 text-2xl font-bold tabular-nums text-cyan-300">193<span class="ml-1 text-sm font-normal text-gray-400">ms</span></dd>
+              </div>
+              <div class="rounded-lg border border-gray-700/60 p-4">
+                <dt class="text-xs text-gray-400">Failed jobs recovered by retry</dt>
+                <dd class="mt-1 text-2xl font-bold tabular-nums text-cyan-300">1,023<span class="ml-1 text-sm font-normal text-gray-400">of 1,023</span></dd>
+              </div>
+              <div class="rounded-lg border border-gray-700/60 p-4">
+                <dt class="text-xs text-gray-400">Poison jobs dead-lettered</dt>
+                <dd class="mt-1 text-2xl font-bold tabular-nums text-cyan-300">48<span class="ml-1 text-sm font-normal text-gray-400">of 48</span></dd>
+              </div>
+            </dl>
+            <p class="mt-4 text-xs text-gray-400">
+              Measured in CI on a 4 vCPU GitHub Actions runner: 4 workers &times; 32 slots, 10% of jobs failing transiently and 0.5% always failing. No job was lost.
             </p>
           </figure>
         </article>
@@ -461,6 +515,7 @@
               <li>Java</li>
               <li>JavaScript</li>
               <li>R</li>
+              <li>Go</li>
               <li>HTML/CSS</li>
             </ul>
           </div>
@@ -478,6 +533,7 @@
             <h3 class="mb-4 text-xl font-bold text-green-400">Tools &amp; Concepts</h3>
             <ul class="list-disc space-y-2 pl-5 text-gray-300 marker:text-green-400">
               <li>Git, Jira (or similar)</li>
+              <li>Redis, Docker, GitHub Actions CI</li>
               <li>SPSS, Minitab</li>
               <li>OOP, Data Structures &amp; Algorithms</li>
               <li>Data Analysis, Statistical Modeling</li>
