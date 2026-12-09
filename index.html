@@ -183,6 +183,7 @@
           <button type="button" class="filter-btn" data-filter="python" aria-pressed="false">Python</button>
           <button type="button" class="filter-btn" data-filter="r" aria-pressed="false">R</button>
           <button type="button" class="filter-btn" data-filter="javascript" aria-pressed="false">JavaScript</button>
+          <button type="button" class="filter-btn" data-filter="typescript" aria-pressed="false">TypeScript</button>
           <button type="button" class="filter-btn" data-filter="java" aria-pressed="false">Java</button>
           <button type="button" class="filter-btn" data-filter="go" aria-pressed="false">Go</button>
           <button type="button" class="filter-btn" data-filter="data" aria-pressed="false">Data analysis</button>
@@ -329,6 +330,45 @@
             <p class="mt-4 text-xs text-gray-400">
               Measured in CI on a 4 vCPU GitHub Actions runner: 4 workers &times; 32 slots, 10% of jobs failing transiently and 0.5% always failing. No job was lost.
             </p>
+          </figure>
+        </article>
+
+        <!-- Featured: multi-tenant issue tracker -->
+        <article class="card card-hover spotlight mt-8 grid gap-8 lg:grid-cols-5" data-tags="typescript" data-reveal>
+          <div class="lg:col-span-3">
+            <p class="mb-2 text-sm font-semibold uppercase tracking-wider text-violet-300">Featured project</p>
+            <h3 class="mb-4 text-2xl font-bold text-violet-400">Multi-Tenant Issue &amp; Project Tracker</h3>
+            <p class="mb-4 text-gray-300">
+              A full-stack B2B SaaS where teams track projects and issues in separate workspaces, with role-based permissions and a full audit trail. Built so that no request can read or change another organisation's data, and tested to prove it.
+            </p>
+            <ul class="mb-5 list-disc space-y-1 pl-5 text-sm text-gray-300 marker:text-violet-400">
+              <li>Tenant isolation enforced in layers: verified workspace IDs, scoped queries, a lint rule against raw database access and composite foreign keys in PostgreSQL</li>
+              <li>Declarative role matrix (Owner, Admin, Member, Viewer); the "last owner" rule holds even under concurrent requests, using a row lock</li>
+              <li>Every change and its audit-log entry are written in the same database transaction</li>
+              <li>Argon2id passwords, revocable database-backed sessions, and single-use invite links that expire</li>
+              <li>295 integration and unit tests against a real PostgreSQL database, run by GitHub Actions on every push</li>
+            </ul>
+            <ul class="mb-5 flex flex-wrap gap-2" role="list" aria-label="Technologies">
+              <li class="chip bg-blue-500/15 text-blue-200 ring-blue-400/30">TypeScript</li>
+              <li class="chip bg-gray-500/15 text-gray-200 ring-gray-400/30">Next.js</li>
+              <li class="chip bg-sky-500/15 text-sky-200 ring-sky-400/30">PostgreSQL</li>
+              <li class="chip bg-indigo-500/15 text-indigo-200 ring-indigo-400/30">Prisma</li>
+              <li class="chip bg-teal-500/15 text-teal-200 ring-teal-400/30">Tailwind CSS</li>
+              <li class="chip bg-green-500/15 text-green-200 ring-green-400/30">Vitest</li>
+              <li class="chip bg-gray-500/15 text-gray-200 ring-gray-400/30">GitHub Actions</li>
+            </ul>
+            <div class="flex flex-wrap gap-3">
+              <a href="https://github.com/ian-Wu2023/tailwind" target="_blank" rel="noopener noreferrer" class="btn-link">View code</a>
+              <a href="https://github.com/ian-Wu2023/tailwind#security--architecture-decisions" target="_blank" rel="noopener noreferrer" class="btn-link">Security &amp; architecture decisions</a>
+            </div>
+          </div>
+          <figure class="lg:col-span-2">
+            <a href="assets/images/tracker_issues.webp" target="_blank" rel="noopener noreferrer" class="block" data-lightbox="Issue table in the Acme Corp workspace, with filters, status badges, priorities and assignees">
+              <img src="assets/images/tracker_issues.webp" width="1440" height="900" alt="Issue table in the Acme Corp workspace, with filters, status badges, priorities and assignees" class="h-auto w-full rounded-lg border border-gray-700/60" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="mt-3 text-xs text-gray-400">
+              The issue table, signed in as a workspace owner using the demo data. Viewers see the same page read-only.
+            </figcaption>
           </figure>
         </article>
 
@@ -514,6 +554,7 @@
               <li>Python</li>
               <li>Java</li>
               <li>JavaScript</li>
+              <li>TypeScript</li>
               <li>R</li>
               <li>Go</li>
               <li>HTML/CSS</li>
@@ -524,6 +565,7 @@
             <ul class="list-disc space-y-2 pl-5 text-gray-300 marker:text-purple-400">
               <li>Pygame</li>
               <li>Node.js</li>
+              <li>Next.js, Prisma, Tailwind CSS</li>
               <li>React (learning/working knowledge)</li>
               <li>RESTful APIs</li>
               <li>WebSocket / Binance API</li>
@@ -533,7 +575,7 @@
             <h3 class="mb-4 text-xl font-bold text-green-400">Tools &amp; Concepts</h3>
             <ul class="list-disc space-y-2 pl-5 text-gray-300 marker:text-green-400">
               <li>Git, Jira (or similar)</li>
-              <li>Redis, Docker, GitHub Actions CI</li>
+              <li>PostgreSQL, Redis, Docker, GitHub Actions CI</li>
               <li>SPSS, Minitab</li>
               <li>OOP, Data Structures &amp; Algorithms</li>
               <li>Data Analysis, Statistical Modeling</li>
